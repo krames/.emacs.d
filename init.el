@@ -1,8 +1,6 @@
 ;; == package mgmt ==========================================================
 
-;(require 'cask "~/.emacs.d/.cask/24.3.1/elpa/cask-20140610.731/cask.el") 
-(require 'cask "~/.emacs.d/.cask/24.3.1/elpa/cask-20140610.731/cask.el")
-;(require 'cask "~/.emacs.d/.cask/24.4.1/elpa/cask-20141109.309/cask.el") 
+(require 'cask "~/.cask/cask.el")
 (cask-initialize)
 
 ;; -- load everything from dotfiles-init-dir ---------------------------------
@@ -92,7 +90,7 @@
 
 ;; -- look -------------------------------------------------------------------
 ;(setq default-line-spacing 5)
-(set-default-font "Monaco-14")
+(set-default-font "Monaco-16")
 
 ;; -- coding -----------------------------------------------------------------
 (setq tags-table-list
@@ -187,8 +185,14 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(ansi-color-names-vector ["black" "red3" "green3" "yellow3" "blue2" "magenta3" "cyan3" "gray90"])
- '(custom-safe-themes (quote ("1e7e097ec8cb1f8c3a912d7e1e0331caeed49fef6cff220be63bd2a6ba4cc365" "fc2782b33667eb932e4ffe9dac475f898bf7c656f8ba60e2276704fabb7fa63b" "fc5fcb6f1f1c1bc01305694c59a1a861b008c534cae8d0e48e4d5e81ad718bc6" "75c9f0b0499ecdd0c856939a5de052742d85af81814e84faa666522c2bba7e85" "42ac06835f95bc0a734c21c61aeca4286ddd881793364b4e9bc2e7bb8b6cf848" "758da0cfc4ecb8447acb866fb3988f4a41cf2b8f9ca28de9b21d9a68ae61b181" "f0ea6118d1414b24c2e4babdc8e252707727e7b4ff2e791129f240a2b3093e32" default)))
+ '(ansi-color-names-vector
+   ["black" "red3" "green3" "yellow3" "blue2" "magenta3" "cyan3" "gray90"])
+ '(custom-safe-themes
+   (quote
+    ("1e7e097ec8cb1f8c3a912d7e1e0331caeed49fef6cff220be63bd2a6ba4cc365" "fc2782b33667eb932e4ffe9dac475f898bf7c656f8ba60e2276704fabb7fa63b" "fc5fcb6f1f1c1bc01305694c59a1a861b008c534cae8d0e48e4d5e81ad718bc6" "75c9f0b0499ecdd0c856939a5de052742d85af81814e84faa666522c2bba7e85" "42ac06835f95bc0a734c21c61aeca4286ddd881793364b4e9bc2e7bb8b6cf848" "758da0cfc4ecb8447acb866fb3988f4a41cf2b8f9ca28de9b21d9a68ae61b181" "f0ea6118d1414b24c2e4babdc8e252707727e7b4ff2e791129f240a2b3093e32" default)))
+ '(package-selected-packages
+   (quote
+    (typescript-mode alchemist elixir-mode yaml-mode smex sass-mode rvm ruby-end rspec-mode projectile-rails multi-term markdown-mode magit helm-projectile grizzl go-projectile go-autocomplete github-browse-file gist full-ack flx-ido enh-ruby-mode coffee-mode cask ag)))
  '(ruby-deep-arglist (quote f)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.

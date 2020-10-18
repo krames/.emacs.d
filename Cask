@@ -1,6 +1,6 @@
 (source "gnu" "http://elpa.gnu.org/packages/")
-(source "marmalade" "http://marmalade-repo.org/packages/")
-(source "melpa" "http://melpa.milkbox.net/packages/")
+;; (source "marmalade" "http://marmalade-repo.org/packages/")
+(source "melpa" "https://stable.melpa.org/packages/")
 
 (depends-on "enh-ruby-mode")
 (depends-on "cask")
@@ -29,3 +29,5 @@
 (depends-on "flx-ido")
 (depends-on "scala-mode2")
 (depends-on "go-autocomplete")
+(depends-on "elixir-mode")
+(depends-on "typescript-mode")	
