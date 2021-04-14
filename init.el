@@ -1,5 +1,5 @@
 ;; == package mgmt ==========================================================
-
+(setq warning-suppress-log-types '((package reinitialization)))
 
 ;; Added by Package.el.  This must come before configurations of
 ;; installed packages.  Don't delete this line.  If you don't want it,
@@ -97,8 +97,8 @@
 
 ;; -- look -------------------------------------------------------------------
 ;(setq default-line-spacing 5)
-(set-default-font "Monaco-16")
-(set-face-attribute 'default t :font "Monaco-16")
+(set-frame-font "Monaco-16" nil t)
+;;(set-face-attribute 'default t :font "Monaco-16")
 
 
 ;; -- coding -----------------------------------------------------------------
