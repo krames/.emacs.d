@@ -1,4 +1,5 @@
 ;; == package mgmt ==========================================================
+(setq warning-suppress-log-types '((package reinitialization)))
 
 (require 'cask "~/.cask/cask.el")
 
@@ -91,7 +92,8 @@
 
 ;; -- look -------------------------------------------------------------------
 ;(setq default-line-spacing 5)
-(set-default-font "Monaco-16")
+;;(set-default-font "Monaco-16")
+(set-frame-font "Monaco-16" nil t)
 
 ;; -- coding -----------------------------------------------------------------
 (setq tags-table-list
@@ -291,6 +293,8 @@
 
 
 (setq ispell-program-name "/usr/local/bin/aspell")
+
+(setq rspec-use-spring-when-possible nil)
 
 (require 'gotest)
 (define-key go-mode-map (kbd "C-c , v") 'go-test-current-file)
