@@ -8,4 +8,5 @@ projectile\ *
 /var
 .#*
 /elpa/
+/eln-cache/
 /projectile-frecency.eld
