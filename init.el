@@ -8,13 +8,14 @@
 (package-initialize)
 
 (defvar my/packages
-  '(magit smex popup auto-complete ruby-end full-ack
-    markdown-mode multi-term ag gist grizzl projectile projectile-rails
-    helm-projectile github-browse-file yaml-mode haml-mode
-    rspec-mode coffee-mode sass-mode flx-ido elixir-mode
+  '(magit ruby-end full-ack
+    markdown-mode multi-term ag gist projectile projectile-rails
+    github-browse-file yaml-mode haml-mode
+    rspec-mode coffee-mode sass-mode elixir-mode
     protobuf-mode slim-mode inf-ruby smart-mode-line
-    dash-at-point web-mode ruby-tools go-mode gotest ivy vue-mode
-    vue-html-mode rainbow-delimiters exec-path-from-shell))
+    dash-at-point web-mode ruby-tools go-mode gotest vue-mode
+    vue-html-mode rainbow-delimiters exec-path-from-shell
+    corfu vertico consult marginalia orderless))
 
 (when (seq-some (lambda (pkg) (not (package-installed-p pkg))) my/packages)
   (package-refresh-contents))
@@ -174,17 +175,36 @@
 	(load-theme 'wombat t))
 
 
+;; == minibuffer completion (vertico + consult + marginalia + orderless) =====
+;; vertico enhances every completing-read prompt (M-x, C-x b, projectile,
+;; eglot's rename/code-action pickers, ...) with no per-package wiring.
+(require 'vertico)
+(vertico-mode 1)
+;; The blackboard/wombat themes leave vertico-current (the selected
+;; candidate) almost invisible; give it a real highlight.
+(set-face-attribute 'vertico-current nil
+                     :background "#264f78" :foreground "white" :extend t)
+
+(require 'orderless)
+(setq completion-styles '(orderless basic)
+      completion-category-overrides '((file (styles basic partial-completion))))
+
+(require 'marginalia)
+(marginalia-mode 1)
+
+(require 'consult)
+(global-set-key (kbd "C-s") 'consult-line)
+(global-set-key (kbd "C-x b") 'consult-buffer)
+
 ;; == projectile setup from http://crypt.codemancers.com/posts/2013-09-26-setting-up-emacs-as-development-environment-on-osx/?utm_source=rubyweekly&utm_medium=email
 
 ;; == projectile
 
-(require 'ivy)
 (projectile-mode)
 (setq projectile-enable-caching t)
-(setq projectile-completion-system 'ivy)
+(setq projectile-completion-system 'default)
 (add-hook 'projectile-mode-hook 'projectile-rails-on)
-;(global-set-key (kbd "C-x p") 'projectile-find-file)
-;(global-set-key (kbd "C-x b") 'projectile-switch-to-buffer)
+(global-set-key (kbd "C-x p") 'projectile-find-file)
 (global-set-key (kbd "C-c p k") 'projectile-kill-buffers)
 
 ;; ==  Hey, backspace, work right, dammit!
@@ -200,30 +220,22 @@
 (global-set-key (kbd "C-c g r") 'gist-region-or-buffer-private)
 (global-set-key (kbd "C-c g u") 'gist-region-or-buffer)
 
-;; == auto-complete-mode
-(auto-complete)
-(auto-complete-mode)
-(add-to-list 'ac-modes 'ruby-ts-mode)
-
-(add-hook 'ruby-ts-mode-hook
-          (lambda ()
-            (make-local-variable 'ac-stop-words)
-            (add-to-list 'ac-stop-words "end")
-            (add-to-list 'ac-stop-words "do")))
+;; == in-buffer completion (corfu) ============================================
+;; corfu reads completion-at-point-functions directly, so eglot's completions
+;; (and elisp's, etc.) show up with no per-mode/per-server wiring.
+(require 'corfu)
+(setq corfu-auto t
+      corfu-auto-delay 0.2
+      corfu-auto-prefix 2
+      corfu-cycle t)
+(global-corfu-mode 1)
+;; Same visibility fix as vertico-current, for the in-buffer popup.
+(set-face-attribute 'corfu-current nil
+                     :background "#264f78" :foreground "white" :extend t)
 
 ;; ruby-tools is an old package that only hooks itself onto ruby-mode-hook;
 ;; bridge it onto ruby-ts-mode too.
 (add-hook 'ruby-ts-mode-hook 'ruby-tools-mode)
-
-
-; I want it everywhere!
-;; dirty fix for having AC everywhere
-(define-globalized-minor-mode real-global-auto-complete-mode
-  auto-complete-mode (lambda ()
-                       (if (not (minibufferp (current-buffer)))
-                         (auto-complete-mode 1))
-                       ))
-(real-global-auto-complete-mode t)
 
 ; http://www.jefftk.com/p/emacs-auto-revert-mode
 (global-auto-revert-mode 1)
@@ -237,10 +249,6 @@
   (interactive)
   (display-line-numbers-mode 0))
 
-;; == ruby
-
-(add-hook 'ruby-ts-mode-hook 'auto-complete-mode)
-
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -251,7 +259,7 @@
  '(custom-safe-themes
    '("45631691477ddee3df12013e718689dafa607771e7fd37ebc6c6eb9529a8ede5" "fc1275617f9c8d1c8351df9667d750a8e3da2658077cfdda2ca281a2ebc914e0" "a27c00821ccfd5a78b01e4f35dc056706dd9ede09a8b90c6955ae6a390eb1c1e" "1e7e097ec8cb1f8c3a912d7e1e0331caeed49fef6cff220be63bd2a6ba4cc365" "fc2782b33667eb932e4ffe9dac475f898bf7c656f8ba60e2276704fabb7fa63b" "fc5fcb6f1f1c1bc01305694c59a1a861b008c534cae8d0e48e4d5e81ad718bc6" "75c9f0b0499ecdd0c856939a5de052742d85af81814e84faa666522c2bba7e85" "42ac06835f95bc0a734c21c61aeca4286ddd881793364b4e9bc2e7bb8b6cf848" "758da0cfc4ecb8447acb866fb3988f4a41cf2b8f9ca28de9b21d9a68ae61b181" "f0ea6118d1414b24c2e4babdc8e252707727e7b4ff2e791129f240a2b3093e32" default))
  '(package-selected-packages
-   '(alchemist elixir-mode yaml-mode smex sass-mode rvm ruby-end rspec-mode projectile-rails multi-term markdown-mode magit helm-projectile grizzl github-browse-file gist full-ack flx-ido coffee-mode exec-path-from-shell ag))
+   '(alchemist elixir-mode yaml-mode sass-mode rvm ruby-end rspec-mode projectile-rails multi-term markdown-mode magit github-browse-file gist full-ack coffee-mode exec-path-from-shell corfu vertico consult marginalia orderless ag))
  '(ruby-deep-arglist 'f))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
@@ -268,7 +276,6 @@
 
 (add-to-list 'load-path "~/.emacs.d/vendor/")
 
-(require 'auto-complete-config)
 (defun my-go-mode-hook ()
   ; Use goimports instead of go-fmt
   (setq gofmt-command "goimports")
@@ -290,7 +297,7 @@
 (setq ruby-insert-encoding-magic-comment nil)
 
 (global-set-key (kbd "C-x g") 'magit-status)
-(global-set-key (kbd "s-t") 'helm-projectile)
+(global-set-key (kbd "s-t") 'projectile-find-file)
 (global-set-key (kbd "s-g") 'projectile-ag)
 
 
