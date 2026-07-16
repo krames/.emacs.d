@@ -1,4 +1,5 @@
-((magit-blame
+((claude-code-transient nil)
+ (magit-blame
   ("-w"))
  (magit-commit nil)
  (magit-diff

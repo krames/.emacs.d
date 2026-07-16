@@ -3,8 +3,9 @@
 
 (require 'package)
 (setq package-archives
-      '(("gnu"   . "https://elpa.gnu.org/packages/")
-        ("melpa" . "https://melpa.org/packages/")))
+      '(("gnu"    . "https://elpa.gnu.org/packages/")
+        ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+        ("melpa"  . "https://melpa.org/packages/")))
 (package-initialize)
 
 (defvar my/packages
@@ -15,7 +16,7 @@
     protobuf-mode slim-mode inf-ruby smart-mode-line
     dash-at-point web-mode ruby-tools go-mode gotest vue-mode
     vue-html-mode rainbow-delimiters exec-path-from-shell
-    corfu vertico consult marginalia orderless))
+    corfu vertico consult marginalia orderless eat))
 
 (when (seq-some (lambda (pkg) (not (package-installed-p pkg))) my/packages)
   (package-refresh-contents))
@@ -23,6 +24,11 @@
 (dolist (pkg my/packages)
   (unless (package-installed-p pkg)
     (package-install pkg)))
+
+;; claude-code.el isn't on MELPA -- install straight from GitHub via
+;; Emacs 30's built-in package-vc.
+(unless (package-installed-p 'claude-code)
+  (package-vc-install "https://github.com/stevemolitor/claude-code.el"))
 
 ;; == tree-sitter grammars ===================================================
 (setq treesit-language-source-alist
@@ -372,3 +378,26 @@
 ;; (setq rspec-docker-container "mds")
 ;; (setq rspec-use-docker-when-possible t)
 ;; (setq rspec-docker-cwd "/opt/mds/")
+
+;; == claude-code =============================================================
+;; Wraps the `claude` CLI in an eat terminal buffer (claude-code-terminal-backend
+;; defaults to 'eat, already installed above -- pure Elisp, no native build).
+;; C-c a opens the same kind of transient command menu as magit-status (C-x g):
+;; "c" starts Claude, "t" toggles the window, "r" sends the region/buffer,
+;; "x" sends a question with file/line context (select a region first for
+;; the Cursor-like "ask about this code" workflow), "e" fixes the error at
+;; point via flymake.
+(require 'claude-code)
+
+;; claude-code.el only ships a "below selected window" display function;
+;; dock it as a persistent right-side window instead, Cursor-sidebar style.
+(defun my/claude-code-display-right (buffer)
+  "Display the claude-code BUFFER in a persistent right-side window."
+  (display-buffer
+   buffer
+   '((display-buffer-in-side-window)
+     (side . right)
+     (window-width . 0.4))))
+(setq claude-code-display-window-fn #'my/claude-code-display-right)
+
+(global-set-key (kbd "C-c a") 'claude-code-transient)
