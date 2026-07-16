@@ -47,7 +47,7 @@
 ;;
 ;;; Code:
 
-(eval-when-compile (require 'cl))
+(require 'cl-lib)
 
 (push "^No window numbered .$" debug-ignored-errors)
 
@@ -109,7 +109,7 @@ If prefix ARG is given, delete the window instead of selecting it."
       (let ((window (aref windows i)))
         (unless window
           (push (% (1+ i) 10) left)))
-      (decf i))
+      (cl-decf i))
     left))
 
 (defvar window-numbering-windows nil
@@ -164,7 +164,8 @@ windows to numbers."
       (window-numbering-assign window))))
 
 (defun window-numbering-get-number-string (&optional window)
-  (int-to-string (window-numbering-get-number window)))
+  (let ((number (window-numbering-get-number window)))
+    (if number (int-to-string number) "")))
 
 (defun window-numbering-get-number (&optional window)
   (gethash (or window (selected-window))
@@ -188,7 +189,7 @@ windows to numbers."
 ;;;###autoload
 (define-minor-mode window-numbering-mode
   "A minor mode that assigns a number to each window."
-  nil nil window-numbering-keymap :global t
+  :lighter nil :keymap window-numbering-keymap :global t
   (if window-numbering-mode
       (unless window-numbering-table
         (save-excursion
