@@ -16,22 +16,9 @@ Make a backup of your .emacs.d and then get rid of it.
 ```
 git clone https://github.com/elight/.emacs.d.git ~
 ```
-## Install [Cask](https://github.com/cask/cask) (package management for Emacs)
-
-Super duper quick and dirty Cask install (FWIW, I used it):
-
-```
-curl -fsSkL https://raw.github.com/cask/cask/master/go | python
-```
-
 ## Install the packages
-```
-cd ~/.emacs.d
-```
 
-```
-cask install
-```
+Packages are managed with Emacs's built-in `package.el` (GNU ELPA + MELPA). Just launch Emacs and `init.el` will install anything missing automatically.
 
 # Some basic tips
 

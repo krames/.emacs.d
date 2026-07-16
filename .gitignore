@@ -1,10 +1,11 @@
 ac-comphist.dat
 projectile.cache
 *\~
-.cask/*
 auto-save-list
 projectile-bookmarks*
 ac-comphist*
 projectile\ *
 /var
 .#*
+/elpa/
+/projectile-frecency.eld
