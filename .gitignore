@@ -9,4 +9,5 @@ projectile\ *
 .#*
 /elpa/
 /eln-cache/
+/tree-sitter/
 /projectile-frecency.eld
